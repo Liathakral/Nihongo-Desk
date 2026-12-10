@@ -66,8 +66,7 @@ def login(
         samesite="none",
         path="/"
     )
-    print("COOKIE RECEIVED:", token["refresh_token"])
-
+    
     return {
         "access_token": token["access_token"]
     }
