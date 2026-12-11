@@ -118,7 +118,7 @@ Return ONLY valid JSON in this format:
 """
 
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="openai/gpt-oss-120b",
         response_format={"type": "json_object"},
         messages=[
             {"role": "system", "content": "You generate structured JLPT study plans."},

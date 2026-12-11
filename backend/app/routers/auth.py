@@ -56,7 +56,7 @@ def login(
 ):
     token = authenticate_user(db, data.email, data.password)
     if not token:
-        raise HTTPException(status_code=401)
+        raise HTTPException(status_code=401,detail="Invalid credentials")
 
     response.set_cookie(
         key="refresh_token",

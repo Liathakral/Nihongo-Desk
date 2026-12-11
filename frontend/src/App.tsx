@@ -63,7 +63,6 @@ useEffect(() => {
           <Route path="/analytics"/>
           <Route path="/chatbot"/>
            <Route path="/dailyplans"/>
-            <Route path="/logger"/>
         </Route>
 
        

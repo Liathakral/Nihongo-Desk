@@ -1,6 +1,7 @@
 import { useState } from "react";
 import api from "../api/client";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 export default function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -8,8 +9,18 @@ export default function Signup() {
 
 
   const handleSignup = async () => {
-    await api.post("/auth/signup", { email, password });
-    navigate("/login");
+     try{
+      const response = await api.post("/auth/signup", { email, password });
+     alert(response.data.message);
+    
+     navigate("/login");
+     }catch(error){
+      if (axios.isAxiosError(error) && error.response) {
+        alert(error.response.data.detail);
+      } else {
+        alert("An error occurred. Please try again.");
+      }
+    }
   };
 
   return (

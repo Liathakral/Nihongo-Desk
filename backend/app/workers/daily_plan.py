@@ -72,9 +72,11 @@ def generate_next_day_plan(user_id: int, plan_date: date, job_id: str):
 
 
 
-
+ 
     except Exception as e:
-        redis_conn.publish(f"job:{job_id}", f"Error: {str(e)}")
+        logger.exception("Plan generation failed")          # full traceback in the worker logs
+        publish_log(job_id, f"Error: {e}", "ERROR", 100)    # visible in your live log UI
+        raise                                               # RQ now marks the job as FAILED
 
     finally:
         db.close()

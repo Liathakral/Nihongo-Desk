@@ -2,6 +2,7 @@ import { useState } from "react";
 import api from "../api/client";
 import { authStore } from "../stores/authStore";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -12,11 +13,13 @@ export default function Login() {
 
   const handleLogin = async () => {
     // 1️⃣ Login → get access token
-    const loginRes = await api.post("/auth/login", {
+    try{
+      const loginRes = await api.post("/auth/login", {
       email,
       password,
     });
 
+    
     const accessToken = loginRes.data.access_token;
 
     // ✅ SAVE TOKEN FIRST
@@ -27,6 +30,15 @@ export default function Login() {
     authStore.getState().setAuth(meRes.data, accessToken);
 
     navigate("/dashboard");
+    }
+    catch(error){
+      if (axios.isAxiosError(error) && error.response) {
+        alert(error.response.data.detail);
+      } else {
+        alert("An error occurred. Please try again.");
+      }
+
+    }
   };
 
   return (

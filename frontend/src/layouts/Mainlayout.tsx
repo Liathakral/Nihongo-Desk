@@ -33,7 +33,7 @@ export default function MainLayout() {
   { label: "Study Session", icon: PiBooks,        path: "/study"     },
   { label: "Talk To AI",    icon: RiRobot3Line,   path: "/chatbot"   },
   { label: "AI Planner",    icon: SlCalender,     path: "/dailyplans"},
-  { label: "Logger",        icon: FiActivity,     path: "/logger"    },
+  // { label: "Logger",        icon: FiActivity,     path: "/logger"    },
 ]
 
   return (
@@ -128,7 +128,7 @@ export default function MainLayout() {
       {location.pathname === "/dailyplans" && <AIPlanner />}
       {location.pathname === "/analytics" && <TimelineAnalyticsView />}
       {location.pathname === "/chatbot" && <AITutorPage />}
-      {location.pathname==="/logger" && <Logger/>}
+      {/* {location.pathname==="/logger" && <Logger/>} */}
       {location.pathname === "/study" && (
         <StudySessionForm
           onSessionCreated={(id) => {

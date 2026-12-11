@@ -63,7 +63,11 @@ export default function AIPlanner() {
       await fetchCompletion(res.data.id);
 
       console.log(res.data);
-    } catch {
+    
+      } catch (err) {
+          console.error("Failed to fetch today's plan:", err);
+          setPlan(null);
+
       console.log("no plan yet");
     } finally {
       setLoadingPlan(false);
