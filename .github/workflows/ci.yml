@@ -19,6 +19,7 @@ jobs:
         working-directory: backend
     env:
        DATABASE_URL: sqlite://
+       REDIS_URL: redis://
 
     steps:
       - name: Checkout repository
