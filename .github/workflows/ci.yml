@@ -20,6 +20,9 @@ jobs:
     env:
        DATABASE_URL: sqlite://
        REDIS_URL: redis://
+       GROQ_API_KEY: dummy-key-for-ci
+       JWT_SECRET: dummykey
+       ACCESS_TOKEN_EXPIRE_MINUTES: "10"
 
     steps:
       - name: Checkout repository
