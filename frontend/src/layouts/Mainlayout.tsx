@@ -13,13 +13,13 @@ import PerformanceForm from "../components/PerformanceForm";
 import { MdKeyboardDoubleArrowLeft } from "react-icons/md";
 import logo from "../assets/logo.svg";
 import { useNavigate } from "react-router-dom";
-import { FiActivity } from "react-icons/fi";
+// import { FiActivity } from "react-icons/fi";
 
 import TimelineAnalyticsView from "../components/Analytics";
 import AITutorPage from "../components/ChatBot";
 import StudySessionForm from "../components/StudySessionForm";
 import AIPlanner from "../components/DailyPlanner";
-import Logger from "../components/UI/Logger";
+// import Logger from "../components/UI/Logger";
 export default function MainLayout() {
   const navigate = useNavigate();
   const [sidebaropen, setsidebaropen] = useState(true);
