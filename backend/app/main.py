@@ -17,9 +17,9 @@ from app.core.logging_config import setup_logging
 
 
 origins = [
-    "http://localhost:5173",
-    "https://nihongo-desk.vercel.app",
-    "https://nihongo-desk-production.up.railway.app",
+    "http://127.0.0.1:5173",
+    # "https://nihongo-desk.vercel.app",
+    # "https://nihongo-desk-production.up.railway.app",
 ]
 
 app.add_middleware(
