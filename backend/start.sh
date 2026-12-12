@@ -1,11 +1,19 @@
-#!/bin/bash
+#!/bin/sh
 
-set -e
+set -eu
 
 echo "Running database migrations..."
-
 alembic upgrade head
 
-echo "Starting FastAPI server..."
+echo "Starting FastAPI..."
 
-exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}"
+if [ "${APP_ENV:-development}" = "development" ]; then
+    exec uvicorn app.main:app \
+        --host 0.0.0.0 \
+        --port "${PORT:-8000}" \
+        --reload
+fi
+
+exec uvicorn app.main:app \
+    --host 0.0.0.0 \
+    --port "${PORT:-8000}"
