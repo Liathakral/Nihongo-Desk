@@ -2,11 +2,14 @@ import logging
 
 from sqlalchemy.orm import Session
 
+from app.core.logging_config import setup_logging
 from app.core.queue import insight_queue
 from app.db.database import SessionLocal
 from app.services.insights import generate_insights
 from app.services.next_action import generate_next_action
 
+# RQ workers run in a separate process from FastAPI, so configure their logs too.
+setup_logging()
 logger = logging.getLogger(__name__)
 
 
