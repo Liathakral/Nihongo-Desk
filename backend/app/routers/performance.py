@@ -1,14 +1,16 @@
+import logging
 
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-from app.db.database import get_db
-from app.services.dependencies import get_current_user
 
-from app.schemas.performance import PerformanceLogCreate, PerformanceLogResponse
-from app.services.performance import create_performance_log
 from app.core.queue import insight_queue
+from app.db.database import get_db
+from app.schemas.performance import PerformanceLogCreate, PerformanceLogResponse
+from app.services.dependencies import get_current_user
+from app.services.performance import create_performance_log
 from app.workers.insight_worker import analyze_user_learning
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/performance", tags=["performance"])
 
 
@@ -20,14 +22,17 @@ def log_performance(
 ):
     log = create_performance_log(db, data)
 
-    # 🔥 Enqueue background analysis
-    print("ENQUEUE CALLED FOR USER:", user.id)
+    try:
+        job = insight_queue.enqueue(analyze_user_learning, user.id)
+    except Exception:
+        logger.exception(
+            "performance_analysis_enqueue_failed",
+            extra={"user_id": user.id},
+        )
+        raise
 
-    job = insight_queue.enqueue(
-        analyze_user_learning,
-        user.id
+    logger.info(
+        "performance_analysis_enqueued",
+        extra={"user_id": user.id, "job_id": job.id, "queue_name": "insight-analysis"},
     )
-    print("JOB ID:", job.id)
-
-
     return log
