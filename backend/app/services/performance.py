@@ -1,7 +1,8 @@
 from sqlalchemy.orm import Session
 
 from app.schemas.performance import PerformanceLogCreate
-from app.models.performance import PerformanceLog, StudySession
+from app.models.performance import PerformanceLog
+from app.models.study_session import StudySession
 from app.services.timeline_cache import invalidate_timeline_cache
 
 
