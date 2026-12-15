@@ -1,12 +1,12 @@
 from sqlalchemy.orm import Session
 
-
 from app.schemas.performance import PerformanceLogCreate
 from app.models.performance import PerformanceLog
-def create_performance_log(
-    db: Session,
-    data: PerformanceLogCreate
-) -> PerformanceLog:
+from app.models.study_session import StudySession
+from app.services.timeline_cache import invalidate_timeline_cache
+
+
+def create_performance_log(db: Session, data: PerformanceLogCreate) -> PerformanceLog:
     log = PerformanceLog(
         session_id=data.session_id,
         perceived_performance=data.perceived_performance,
@@ -14,11 +14,14 @@ def create_performance_log(
         difficulty_level=data.difficulty_level,
         primary_struggle=data.primary_struggle,
         activity_source=data.activity_source,
-        note=data.note
-        
+        note=data.note,
     )
     db.add(log)
     db.commit()
     db.refresh(log)
+
+    session = db.query(StudySession.user_id).filter(StudySession.id == data.session_id).first()
+    if session:
+        invalidate_timeline_cache(session.user_id)
 
     return log
